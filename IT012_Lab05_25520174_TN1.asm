@@ -65,5 +65,5 @@ tier:
     addi $v0, $zero, 3
     jr $ra	
   bac4:
-  addi $v0, $zero, 4  
-  jr   $ra
+    addi $v0, $zero, 4  
+    jr   $ra
