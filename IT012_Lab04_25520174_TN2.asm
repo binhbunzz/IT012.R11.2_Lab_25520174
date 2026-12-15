@@ -1,4 +1,4 @@
-# Ma nguon 3 – if / else
+# Ma nguon 3 â€“ if / else
 .text
 .globl main
 main:
@@ -10,13 +10,13 @@ main:
   add  $s4, $s2, $s3    # f = g + h
   j    Exit
 Else:
-  sub  $s4, $s2, $s3    # f = g – h
+  sub  $s4, $s2, $s3    # f = g â€“ h
 Exit:
   li   $v0, 10
   syscall
 
 
-# Ma nguon 4 – gia lenh nhanh
+# Ma nguon 4 â€“ gia lenh nhanh
 .text
 .globl main
 main:
@@ -29,7 +29,7 @@ Nho:
   syscall
 
 
-# Ma nguon 5 – phan bac dien nang
+# Ma nguon 5 â€“ phan bac dien nang
 .data
 prompt: .asciiz "Nhap dien nang (kWh): "
 msg:    .asciiz "Bac: "
@@ -45,7 +45,7 @@ main:
   syscall
   add $s0, $v0, $zero   # $s0 = dien nang (kWh)
   
-  addi $a1, $zero, 100	# >>> xac dinh bac (1..4) theo Bang 6, dat vao $s1
+  addi $a1, $zero, 100	# 25520174 xac dinh bac (1..4) theo Bang 6, dat vao $s1
   addi $s1, $zero, 1
   
 VONG_LAP:
@@ -55,7 +55,7 @@ VONG_LAP:
   j VONG_LAP
   
 End:
-  li $v0, 1		 # >>> in “Bac: “, roi $s1, roi xuong dong
+  li $v0, 1		 # 25520174 in â€œBac: â€œ, roi $s1, roi xuong dong
   addi $a0, $s1, 0
   syscall
   li $v0, 4
