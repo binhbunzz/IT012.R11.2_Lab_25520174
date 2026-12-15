@@ -46,9 +46,9 @@ main:
     syscall
     add  $s1, $v0, $zero
  
-    # >>> usage = current - previous, vao $t0
+    # 25520174 usage = current - previous, vao $t0
     sub  $t0, $s1, $s0
-    # >>> in label, roi usage (dich vu 1), roi newline
+    # 25520174 in label, roi usage (dich vu 1), roi newline
     li	 $v0, 4
     la   $a0, label
     syscall
@@ -99,13 +99,13 @@ main:
     syscall
     add $s3, $v0, $zero
     
-    sub $s0, $s1, $s0	# >>> usage1 = reading1 - reading0
-    sub $s1, $s2, $s1	# >>> usage2 = reading2 - reading1
-    sub $s2, $s3, $s2	# >>> usage3 = reading3 - reading2
-    add $s3, $s0, $s1	# >>> total = usage1 + usage2 + usage3   (hai lenh add)
+    sub $s0, $s1, $s0	# 25520174 usage1 = reading1 - reading0
+    sub $s1, $s2, $s1	# 25520174 usage2 = reading2 - reading1
+    sub $s2, $s3, $s2	# 25520174 usage3 = reading3 - reading2
+    add $s3, $s0, $s1	# 25520174 total = usage1 + usage2 + usage3   (hai lenh add)
     add $s3, $s3, $s2
     
-    li $v0, 4	# >>> Thang 1: <usage1>
+    li $v0, 4	# 25520174 Thang 1: <usage1>
     la $a0, m1
     syscall
     li $v0, 1
@@ -116,7 +116,7 @@ main:
     la $a0, nl
     syscall
     
-    li $v0, 4	# >>> Thang 2: <usage2>
+    li $v0, 4	# 25520174 Thang 2: <usage2>
     la $a0, m2
     syscall
     li $v0, 1
@@ -127,7 +127,7 @@ main:
     la $a0, nl
     syscall
     
-    li $v0, 4	# >>> Thang 3: <usage3>
+    li $v0, 4	# 25520174 Thang 3: <usage3>
     la $a0, m3
     syscall
     li $v0, 1
@@ -138,7 +138,7 @@ main:
     la $a0, nl
     syscall
     
-    li $v0, 4	# >>> Tong:    <total>
+    li $v0, 4	# 25520174 Tong:    <total>
     la $a0, tot
     syscall
     li $v0, 1
