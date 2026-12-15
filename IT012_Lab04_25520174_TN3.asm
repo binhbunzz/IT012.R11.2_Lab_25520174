@@ -1,4 +1,4 @@
-# Ma nguon 6 – duyet va in mang reading
+# Ma nguon 6 â€“ duyet va in mang reading
 .data
 nl:      .asciiz "\n"
 reading: .word 1000, 1095, 1205, 1345, 1510, 1715, 1955
@@ -39,7 +39,7 @@ reading: .word 1080, 1289, 1533, 1792, 2026, 2215, 2369
          .word 2493, 2597, 2696, 2810, 2954, 3123
 usage:   .space 48
 
-# Ma nguon 8 – dien nang tung thang
+# Ma nguon 8 â€“ dien nang tung thang
 .text
 .globl main
 main:
@@ -48,7 +48,7 @@ main:
   addi $s2, $zero, 0    # i = 0
   addi $s3, $zero, 12   # n = 12 thang
 Loop:
-  beq $s2, $s3, Done	# >>> thoat neu i == nl
+  beq $s2, $s3, Done	# 25520174 thoat neu i == nl
   sll $t1, $s2, 2	# 25520174(dung $t1 luu buoc nhay, $t2 luu dia chi nen cau cac mang trong reading) tinh dia chi reading[i]
   add $t2, $s0, $t1
   lw $t3, 0($t2)	# 25520174 $t3 = reading[i], $t4 = reading[i+1]
@@ -56,7 +56,7 @@ Loop:
   sub $t5, $t4, $t3	# 25520174 $t5 = $t4 - $t3 (dien nang thang i+1)
   add $t6, $s1, $t1	# 25520174($t6 luu dia chi nen cua cac mang trong usage) tinh dia chi usage[i], luu $t5 vao usage[i]
   sw $t5, 0($t6)
-  add $s4, $s4, $t5     # 25520174 c?ng d?n ?i?n n?ng các tháng vào $s4
+  add $s4, $s4, $t5     # 25520174 cong don dien nang cÃ¡c thÃ¡ng vÃ o $s4
   
 Check_Max:		# 25520174 
   bne $s2, $zero, MAX
@@ -72,7 +72,7 @@ UPDATE_MAX:
   add $s6, $zero, $s2
 
 Print:
-  li $v0, 4		# 25520174 in “Thang “, i+1, “: ", $t5, xuong dong
+  li $v0, 4		# 25520174 in â€œThang â€œ, i+1, â€œ: ", $t5, xuong dong
   la $a0, m1
   syscall
   li $v0, 1
@@ -87,7 +87,7 @@ Print:
   li $v0, 4
   la $a0, nl
   syscall
-  addi $s2, $s2, 1	# >>> i = i + 1, quay lai Loop
+  addi $s2, $s2, 1	# 25520174 i = i + 1, quay lai Loop
   j Loop
   
 Done:
