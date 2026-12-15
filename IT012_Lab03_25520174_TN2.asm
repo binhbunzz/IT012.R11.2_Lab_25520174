@@ -43,7 +43,7 @@ main:
     addi $s1, $zero, 5       # z = 5
     addi $s2, $zero, 3       # w = 3
  
-    # >>> cac lenh cho x1, x2, x3 va x4
+    # 25520174 cac lenh cho x1, x2, x3 va x4
     add $t0, $s0, $s1	# >>> x1 = y + z + w
     add $t0, $t0, $s2
     add $t1, $s0, $s1	# >>> x2 = (y + z) - (w + 5)
