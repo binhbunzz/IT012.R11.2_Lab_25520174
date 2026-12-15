@@ -52,20 +52,18 @@ main:
   li   $v0, 10
   syscall
 # tier: $a0 = dien nang (kWh), tra ve $v0 = bac gia (1..4)
-tier:  
-  addi $s0, $zero, 100  
-  addi $s1, $zero, 150
-  addi $s2, $zero, 200
-  bgt $v0, $s0, bac2	# 25520174 xac dinh bac theo Bang 2
+tier:
+  bgt $v0, 100, bac2	# 25520174 xac dinh bac theo Bang 2
   addi $v0, $zero, 1
   jr $ra
   bac2:
-    bgt $v0, $s1, bac3
+    bgt $v0, 150, bac3
     addi $v0, $zero, 2
     jr $ra
   bac3:
-    bgt $v0, $s2, bac3
+    bgt $v0, 200, bac4
     addi $v0, $zero, 3
-    jr $ra	          	       
+    jr $ra	
+  bac4:
   addi $v0, $zero, 4  
   jr   $ra
